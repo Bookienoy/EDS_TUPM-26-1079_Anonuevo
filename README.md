@@ -21,3 +21,6 @@ Speed-based onset proxy; active recovery; observational comparisons; no diagnosi
 ## Final Project Deliverables
 
 - [IEEE Research Paper (PDF)](Anonuevo_TUPM-26-1079_IEEE_Paper.pdf)
+- [Complete Application (ZIP)][def]
+
+[def]: EDS_TUPM-26-1079_Anonuevo.zip
