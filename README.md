@@ -17,3 +17,8 @@ Use your downloaded subject-info.csv and test_measure.csv in data/. Source: http
 
 ## Limitations
 Speed-based onset proxy; active recovery; observational comparisons; no diagnosis. The original Activity 10 source was unavailable. Flask dependencies were unavailable in the authoring environment, so end-to-end authentication and browser playback still require local verification. The analysis outputs are precomputed; regenerate locally after adding CSVs. Dependency versions for analysis libraries are recorded separately if available.
+
+## Final Project Deliverables
+
+- [IEEE Research Paper (PDF)](Anonuevo_TUPM-26-1079_IEEE_Paper.pdf)
+- [Complete Application (ZIP)](EDS_TUPM-26-1079_Anonuevo.zip)
