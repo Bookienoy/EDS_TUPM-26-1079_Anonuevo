@@ -10,7 +10,7 @@ py -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python app.py
 ```
-Open https://eds-tupm-26-1079-anonuevo.onrender.com and register an account. SQLite initializes automatically. Set SECRET_KEY in your environment for persistent sessions; otherwise a random key is generated on each start. Do not publish the account database or secret.
+Open [Access CardioAnalytics](http://127.0.0.1:5000/) and register an account. SQLite initializes automatically. Set SECRET_KEY in your environment for persistent sessions; otherwise a random key is generated on each start. Do not publish the account database or secret.
 
 ## Data
 Use your downloaded subject-info.csv and test_measure.csv in data/. Source: https://physionet.org/content/treadmill-exercise-cardioresp/1.0.1/ . Review the provider license before redistribution. Raw and participant-level cleaned data are excluded from this archive. Age 20 to under 30; final return to 5 km/h; 60 seconds of valid recovery; one eligible test per participant (lexicographically first test ID). HR in bpm, speed km/h, time seconds. Run Analysis on dashboard or `python -m analysis.pipeline` to regenerate all exports. Play/Pause in each embedded Plotly animation. No internet required for animation playback.
