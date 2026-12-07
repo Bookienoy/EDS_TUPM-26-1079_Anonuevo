@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+instance/
+.env
+data/*.csv
+outputs/tables/cleaned.csv
+*.sqlite3

@@ -1,0 +1,194 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CardioAnalytics | BIO-01</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+
+    <style>
+        body {
+            position: relative;
+            isolation: isolate;
+            background: #090909 !important;
+            min-height: 100vh;
+        }
+
+        #ecg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.65;
+        }
+
+        body::before,
+        body::after {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="brand" href="/">
+            <span style="color: #f23131 !important;">♥</span>
+            CardioAnalytics <small>BIO-01</small>
+        </a>
+
+        <nav>
+            <a href="/about">Methodology</a>
+            {% if current_user.is_authenticated %}
+                <a href="/dashboard">Dashboard</a>
+                <a href="/dataset">Dataset</a>
+                <form method="post" action="/signout">
+                    {{action.hidden_tag()}}
+                    <button>Sign Out</button>
+                </form>
+            {% else %}
+                <a href="/signin">Sign In</a>
+                <a href="/signup">Sign Up</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% for message in get_flashed_messages() %}
+            <p class="notice" role="status">{{message}}</p>
+        {% endfor %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        Anonuevo, Arson Suiven T. · BSECE-1C · TUP Manila
+    </footer>
+
+    <script>
+        const canvas = document.getElementById("ecg-canvas");
+        const ctx = canvas.getContext("2d");
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener("resize", resize);
+        resize();
+
+        function heartbeat(t) {
+            const p = ((t % 1) + 1) % 1;
+
+            function peak(center, width, height) {
+                return height * Math.exp(
+                    -Math.pow((p - center) / width, 2)
+                );
+            }
+
+            return (
+                peak(0.15, 0.045, 12) +
+                peak(0.32, 0.018, -18) +
+                peak(0.36, 0.014, 115) +
+                peak(0.40, 0.020, -42) +
+                peak(0.65, 0.075, 24)
+            );
+        }
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        function animate(time) {
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.fillStyle = "#090909";
+            ctx.fillRect(0, 0, w, h);
+
+            // Medical monitor grid
+            ctx.strokeStyle = "rgba(255, 30, 30, 0.12)";
+            ctx.lineWidth = 1;
+
+            ctx.beginPath();
+
+            for (let x = 0; x < w; x += 25) {
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+            }
+
+            for (let y = 0; y < h; y += 25) {
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+            }
+
+            ctx.stroke();
+
+            // Moving ECG scanner
+            const speed = 250;
+            const scanner = reducedMotion
+                ? w * 0.75
+                : (time * speed / 1000) % w;
+
+            const baseline = h * 0.50;
+
+            ctx.lineWidth = 2.5;
+            ctx.shadowColor = "#ff0000";
+            ctx.shadowBlur = 15;
+
+            for (let x = 1; x < w; x++) {
+                const distance = (scanner - x + w) % w;
+
+                if (distance > w - 35) continue;
+
+                const opacity = Math.max(
+                    0.08, 1 - distance / w
+                );
+
+                ctx.strokeStyle =
+                    "rgba(255, 45, 45," + opacity + ")";
+
+                ctx.beginPath();
+
+                ctx.moveTo(
+                    x - 1,
+                    baseline - heartbeat((x - 1) / 250)
+                );
+
+                ctx.lineTo(
+                    x,
+                    baseline - heartbeat(x / 250)
+                );
+
+                ctx.stroke();
+            }
+
+            // Glowing scanning point
+            ctx.fillStyle = "#ff7777";
+            ctx.shadowBlur = 20;
+
+            ctx.beginPath();
+            ctx.arc(
+                scanner,
+                baseline - heartbeat(scanner / 250),
+                4,
+                0,
+                Math.PI * 2
+            );
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+
+            if (!reducedMotion) {
+                requestAnimationFrame(animate);
+            }
+        }
+
+        requestAnimationFrame(animate);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+*{box-sizing:border-box}body{margin:0;background:#0c1728;color:#e5edf6;font:16px/1.6 system-ui,sans-serif}header,footer{padding:20px 5%;background:#14243a;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}a{color:#65e2cf;text-decoration:none}a:hover{text-decoration:underline}.brand{font-size:22px;font-weight:800}small,.eyebrow{color:#65e2cf;font-size:13px;letter-spacing:1px}main{max-width:1100px;margin:auto;padding:36px 22px;min-height:80vh}h1{font-size:clamp(32px,5vw,56px);line-height:1.1}h2{margin-top:36px}.hero{padding:80px 0;max-width:760px}.auth{max-width:440px;margin:30px auto;padding:32px;background:#192b41;border-radius:20px;animation:enter .6s ease-out}.pulse{font-size:60px;color:#65e2cf;animation:beat 1.4s infinite;text-align:center}@keyframes beat{50%{transform:scale(1.15)}}@keyframes enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}label{display:block;margin:12px 0}input{display:block;width:100%;padding:12px;border:1px solid #789;background:#0c1728;color:white;border-radius:8px}button,.button{display:inline-block;background:#65e2cf;color:#092321;border:0;padding:12px 18px;border-radius:8px;font-weight:700;cursor:pointer}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0}article,figure{background:#192b41;padding:18px;border-radius:12px}strong{display:block;font-size:24px;color:#65e2cf}figure{margin:16px 0}img,iframe{width:100%;border:0;border-radius:8px}iframe{height:510px;background:white}.scroll{overflow:auto}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #43546a;text-align:left}.notice,.error{padding:12px;background:#32445a;color:#fff}.error{color:#ffb7b7}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.pulse {
+    color: #ff3333 !important;
+}
+/* BLACK AND RED THEME */
+
+body {
+    background: #090909 !important;
+    color: #ffffff !important;
+}
+
+header, footer {
+    background: #141414 !important;
+}
+
+.auth, .card, .panel {
+    background: #202020 !important;
+}
+
+.brand, .brand small, .pulse {
+    color: #ff3333 !important;
+}
+
+a {
+    color: #ff3333 !important;
+}
+
+button {
+    background: #ff3333 !important;
+    color: #090909 !important;
+}
+
+button:hover {
+    background: #ff6666 !important;
+}
+
+h1, h2, h3 {
+    color: #ffffff !important;
+}
+
+input, select, textarea {
+    background: #101010 !important;
+    color: #ffffff !important;
+    border: 1px solid #555555 !important;
+}
+
+input:focus {
+    border-color: #ff3333 !important;
+    outline-color: #ff3333 !important;
+}
+
+table {
+    background: #202020 !important;
+    color: #ffffff !important;
+}
+
+th {
+    background: #331111 !important;
+    color: #ff6666 !important;
+}
+
+td {
+    border-color: #444444 !important;
+}
+
+
+/* ORIGINAL ANIMATED ECG BACKGROUND */
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: #090909 !important;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(#ff000015 1px, transparent 1px),
+        linear-gradient(90deg, #ff000015 1px, transparent 1px);
+
+    background-size: 35px 35px;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Cpath d='M0 100 H60 Q75 70 90 100 H115 L130 120 L150 15 L170 170 L190 100 H220 Q250 50 280 100 H400' fill='none' stroke='%23ff3333' stroke-width='3'/%3E%3C/svg%3E");
+
+    background-repeat: repeat-x;
+    background-position: 0 center;
+    background-size: 400px 200px;
+
+    filter: drop-shadow(0 0 8px red);
+    opacity: 0.65;
+
+    animation: ecgMove 3s linear infinite;
+}
+
+@keyframes ecgMove {
+    from {
+        background-position: 0 center;
+    }
+    to {
+        background-position: -400px center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::after {
+        animation: none;
+    }
+}

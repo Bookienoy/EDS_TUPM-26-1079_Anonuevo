@@ -1,0 +1,96 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.password-wrap {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.password-wrap input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    margin: 0 !important;
+}
+
+.password-wrap .password-toggle {
+    position: static !important;
+    display: inline-block !important;
+    transform: none !important;
+    background: #65e2cf !important;
+    color: #000000 !important;
+    padding: 12px 15px !important;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 70px !important;
+    flex-shrink: 0;
+    margin: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.password-toggle:hover {
+    background: #a0f5e8 !important;
+}
+</style>
+
+<section class="auth">
+    <div class="pulse" style="color: #ed1a1a !important;">♥</div>
+    <h1>{{title}}</h1>
+
+    <form method="post">
+        {{form.hidden_tag()}}
+
+        {% for field in form if field.type not in ['CSRFTokenField','HiddenField'] %}
+
+            {% if field.type == 'PasswordField' %}
+                {{field.label}}
+
+                <div class="password-wrap">
+                    {{field()}}
+                    <button type="button"
+                        class="password-toggle"
+                        onclick="togglePassword('{{field.id}}', this)">
+                        Show
+                    </button>
+                </div>
+
+            {% else %}
+                <label>
+                    {{field.label.text}}
+                    {{field()}}
+                </label>
+            {% endif %}
+
+            {% for error in field.errors %}
+                <p class="error">{{error}}</p>
+            {% endfor %}
+
+        {% endfor %}
+
+        <button type="submit">{{title}}</button>
+    </form>
+</section>
+
+<script>
+function togglePassword(id, button) {
+    const password = document.getElementById(id);
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "Hide";
+    } else {
+        password.type = "password";
+        button.textContent = "Show";
+    }
+}
+</script>
+
+{% endblock %}
