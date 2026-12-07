@@ -1,7 +1,7 @@
 # CardioAnalytics — BIO-01
 Anonuevo, Arson Suiven T. | TUPM-26-1079 | BSECE-1C
 
-Reconstructed Activity 10 foundation; no GitHub push. Instructor approval of dataset and unique filter is pending.
+Developed from the reconstructed Activity 10 Flask foundation and extended into a statistical research and interactive visualization application. The selected dataset and unique research filter have been approved by the instructor.
 
 ## Windows setup
 Open this folder in VS Code. In its terminal run:
